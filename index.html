@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
 /* ── 캐시 자동 갱신: build.mjs 가 아래 값을 index.html 해시로 바꿔 넣고 version.json 도 같이 만듦 ── */
-window.APP_VERSION="110b1d0315";
+window.APP_VERSION="a62ccf824d";
 (function(){
   try{
     if(location.protocol==='file:')return;
@@ -146,7 +146,16 @@ h1{margin:0;font-size:1.5rem;line-height:1.3;letter-spacing:-.01em;padding-right
 .del{flex:none;border:0;background:transparent;color:var(--ink-faint);width:28px;height:28px;border-radius:8px;cursor:pointer;margin:-3px -6px 0 0;display:grid;place-items:center}
 .del svg{width:15px;height:15px}
 
-.day .date{font-size:.75rem;font-weight:700;color:var(--accent-ink)}
+.drow{display:flex;gap:12px;align-items:flex-start;padding:12px 14px 12px 12px;border-top:1px solid var(--line)}
+.sechd+.drow{border-top:0}
+.drow.today{background:var(--accent-soft)}
+.drow .dd{flex:none;width:44px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.2;padding-top:2px}
+.drow .dd b{font-size:.95rem;font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.drow .dd span{font-size:.72rem;color:var(--ink-faint);margin-top:2px}
+.drow .dbody{flex:1;min-width:0}
+.drow .dn{font-size:.72rem;font-weight:700;color:var(--ink-faint)}
+.drow .stay{flex:none;max-width:76px;text-align:center;font-size:.78rem;font-weight:700;color:var(--accent-ink);background:var(--surface-soft);border:1px solid var(--line);border-radius:10px;padding:5px 7px;line-height:1.3;margin-top:2px}
+.drow .stay small{display:block;font-size:.62rem;font-weight:600;color:var(--ink-faint)}
 .day.on .date{color:var(--done)}
 .day.today{background:var(--accent-soft)}
 
@@ -201,14 +210,13 @@ footer{text-align:center;font-size:.75rem;color:var(--ink-faint)}
       <label class="whoami-field"><input id="meGrp" inputmode="numeric" maxlength="3" placeholder="－" aria-label="조 번호" autocomplete="off">조</label>
       <input class="name" id="meName" maxlength="20" placeholder="이름" aria-label="이름" autocomplete="off">
     </div>
-    <div class="whoami-note" id="meNote">진행팀이 준비 현황을 확인할 수 있도록 이름을 적어주세요</div>
   </section>
 
   <section class="progress-card" aria-label="전체 진행률">
     <svg class="ring" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" id="ringFg" cx="32" cy="32" r="27"/><text x="32" y="33" id="ringTxt">0%</text></svg>
     <div class="progress-copy">
       <div class="num" id="totNum">0 / 0 완료</div>
-      <div class="label">사전준비 + 챙길 물품 전체 기준 · 이 기기에만 저장됩니다</div>
+      <div class="label">사전준비 + 챙길 물품 전체 기준<br>이 기기에만 저장됩니다</div>
       <div class="pbar"><i id="totBar"></i></div>
     </div>
   </section>
@@ -293,32 +301,32 @@ var TABS=[
  {id:'pack',label:'챙길 물품',title:'🎒 챙길 물품',lead:'2차 자료집 「준비물 점검 리스트」 기준이에요. 가방에 넣으면 체크하세요.',inTotal:true,before:PACK_TIPS,sections:[
   {t:'🛂 서류 · 휴대폰',items:[
    ['k01','여권','순례가 끝날 때까지 본인이 보관해요.',1],
-   ['k02','인도 e비자 (출력본)','',1],
-   ['k03','네팔비자','',1],
+   ['k02','인도 E비자 출력본','',1],
+   ['k03','네팔 비자 출력본','',1],
    ['k04','종이 e티켓 (휴대폰에도 저장)',''],
    ['k05','인도 전자 입국신고서',''],
    ['k06','휴대폰',''],
    ['k07','휴대폰 이어폰',''],
-   ['k08','휴대폰 분실방지 줄 / 목걸이','스프링 스트랩 또는 목걸이줄. 항상 몸에 지녀요.',1],
+   ['k08','휴대폰 분실방지 줄 / 목걸이','스프링 스트랩 또는 목걸이줄. 항상 소지해요.',1],
    ['k09','휴대폰 보조배터리 (기내 반입!)','100% 충전, 5,000~10,000mAh. 수하물에 넣으면 짐이 도착하지 않아요.',1],
-   ['k10','유심 / e심 카드','']
+   ['k10','휴대폰 데이터 유심 또는 E심 카드','']
   ]},
   {t:'🧳 가방 · 침구',items:[
    ['k11','22인치 수하물용 가방 (캐리어)','58×37×26cm 이하, 20kg 이하.',1],
    ['k12','휴대용 작은 배낭 (20L 정도)','자료집·도시락·텀블러·수저·건전지 4개를 넣어 다녀요.'],
    ['k13','겨울용 침낭 (기내 반입)','없으면 순례 참가 불가.',1],
-   ['k14','1인용 은박매트','침대 바닥 습기 방지용.',2]
+   ['k14','1인용 은박매트','침대 바닥 습기 방지용.',3]
   ]},
   {t:'🍚 식사',items:[
    ['k15','수저, 뚜껑 있는 도시락통, 반찬통, 텀블러','철제 젓가락은 출발 땐 캐리어에.'],
-   ['k16','찹쌀 1kg','인도 쌀과 1:1로 섞어 밥을 지어요.'],
-   ['k17','밑반찬 (23끼 분량)','냉장 보관이 필요 없는 것으로. 김치는 물기를 짜서 볶으면 오래가요.'],
+   ['k16','찹쌀 1kg','인도 쌀과 1:1로 섞어 밥을 지어요.',1],
+   ['k17','밑반찬 (23끼 분량)','냉장 보관이 필요 없는 것으로. 김치는 물기를 짜서 볶으면 오래가요.',1],
    ['k18','라면 3봉',''],
    ['k19','간식','사탕, 견과류, 누룽지, 에너지바 등.'],
    ['k20','델리 → 바라나시 이동용 도시락','15~20시간 버스 이동. 빵·찰밥 등 상하지 않는 것.',2]
   ]},
   {t:'👕 옷 · 신발',items:[
-   ['k21','숄 또는 무릎담요','차 안은 아침·저녁에 추워요.'],
+   ['k21','숄 또는 무릎담요','차 안은 아침·저녁에 추워요.',3],
    ['k22','경량패딩',''],
    ['k23','바람막이 / 가디건',''],
    ['k24','편한 긴 바지',''],
@@ -334,50 +342,55 @@ var TABS=[
    ['k32','마스크 (KF94, 흰색, 충분히)',''],
    ['k33','비상약품','타이레놀, 소화제, 멀미약, 연고, 밴드, 파스, 목감기약, 버물리 등. 설사약은 여행자 설사 항생제 노르믹스정(리팍시민) 추천.',1],
    ['k34','평소 복용약','우울증·당뇨·고혈압 약은 반드시. 현지에서 구하기 어려워요.',1],
-   ['k35','세면도구, 수건, 손수건',''],
+   ['k35','세면도구',''],
+   ['k35b','수건',''],
+   ['k35c','손수건',''],
    ['k36','행주, 걸레 (물티슈)',''],
    ['k37','뒷물수건 (휴지)',''],
-   ['k38','썬크림, 핫팩',''],
-   ['k39','두꺼운 양말, 장갑','장갑은 전정각산·칠엽굴에서 필요해요.']
+   ['k38','썬크림','한낮에 햇빛이 강할 때 필요해요.'],
+   ['k38b','핫팩','하루 1~2개 사용분량 (잘 때 침낭 안에서도 사용해요)'],
+   ['k39','두꺼운 양말','장시간 도보 이동 때 도움이 돼요. (보드가야, 라즈길)'],
+   ['k39b','장갑','전정각산·칠엽굴에서 필요해요.']
   ]},
   {t:'🔦 기타',items:[
-   ['k40','조별 멀티탭 2개 (5구 이상 / 3m)','조별 준비.',2],
+   ['k40','조별 멀티탭 2개 (5구 이상 / 3m)','조별로 준비해요.',2],
    ['k41','헤드랜턴 (손전등)',''],
-   ['k42','AAA 알카라인 건전지 32개','당일 쓸 4개만 기내에, 나머지는 수하물로.',1],
+   ['k42','AAA 알카라인 건전지 32개','당일 쓸 4개만 기내에, 나머지는 수하물로. 현지합류자는 현지에서 수령해요.',1],
    ['k43','쓰레기 봉투',''],
    ['k44','짐택 4개','이름(한글·영문), 집주소 적어서 캐리어·배낭·침낭·바랑에.'],
    ['k45','수신기용 이어폰 2개 (마이크 없는 3.5mm)','마이크 달린 건 수신기 고장 원인이 돼요.',1]
   ]},
-  {t:'🎽 받을 물품 (3차 교육 · 현지 배분)',note:'진행팀이 나눠주는 물품이에요. 받았으면 체크하세요.',items:[
-   ['k46','수신기','항상 몸에 지니고, 잘 때 OFF / 일어나면 ON. 분실·파손은 본인 부담.'],
+  {t:'🎽 진행팀 배부 물품 챙기기',note:'3차 사전교육 때 받은 물품이에요. 잘 보관했다가 출발할 때 챙기세요.',items:[
+   ['k46','수신기','항상 소지하고, 잘 때 OFF / 일어나면 ON. 분실·파손은 본인 부담.'],
    ['k47','조끼','이름표는 왼쪽 가슴에.'],
    ['k48','단체 티셔츠 3장','티셔츠는 제공한 것만 입어요.'],
    ['k49','자료집(가이드북), 경전','1회 제공. 표지에 조와 이름 쓰기.'],
-   ['k50','가사, 바랑','수계식(사르나트)에서 받아요. 회향식에서 반납.'],
+   ['k50','가사, 바랑','회향식에서 반납.'],
    ['k51','모자, 스카프',''],
    ['k52','기도매트 (60×90cm)',''],
    ['k53','이름표 2개','하나는 조끼, 하나는 바랑에.'],
-   ['k54','가방리본','차량·조 배정 후 정해진 색으로 캐리어 손잡이에.']
+   ['k54','가방리본','정해진 색으로 캐리어 손잡이에 묶어요.']
   ]}
  ]},
- {id:'sched',label:'일정',title:'🗓️ 순례 일정',lead:'하루 일정을 마치면 체크하세요. 오늘 일정은 파란색으로 표시돼요.',before:DAY_TIPS,days:[
-  ['d01','2027-01-15','1일째 · 1/15(금)','바라나시','A팀·1/15 합류자: 바라나시 도착, 물품 배분·환전 / B팀: 인천 → 델리 도착 후 버스 탑승'],
-  ['d02','2027-01-16','2일째 · 1/16(토)','바라나시 · 입재식','강가강, 사르나트 박물관·신물간다꾸띠·영불탑, 입재식, 나누기·수계식 연습'],
-  ['d03','2027-01-17','3일째 · 1/17(일)','사르나트 · 수계식','사르나트 경내 투어, 수계식, 나누기·도시락 싸기'],
-  ['d04','2027-01-18','4일째 · 1/18(월)','바라나시 → 보드가야 · 전정각산','버스에서 예불, 가야산 참배, 수자타 아카데미 환영식, 전정각산·유영굴·탑터, 예불·법회'],
-  ['d05','2027-01-19','5일째 · 1/19(화)','보드가야 · 대탑','도보 이동(명상센터·수자타 공양터·우루벨라 가섭터·수자타 탑터), 보드가야 대탑 행사'],
-  ['d06','2027-01-20','6일째 · 1/20(수)','수자타 아카데미 · 개교기념식','샘터·명상터, 설지 추모식, 33주년 개교기념식, 인도문화체험, 대청소'],
-  ['d07','2027-01-21','7일째 · 1/21(목)','보드가야 → 라즈길 · 죽림정사','제띠안 스투파·영축산 참배, 죽림정사 행사, 칠엽굴 참배'],
-  ['d08','2027-01-22','8일째 · 1/22(금)','라즈길 → 바이샬리 · 원후봉밀터','진신사리탑터 참배, 원후봉밀터 행사, 왕궁터'],
-  ['d09','2027-01-23','9일째 · 1/23(토)','바이샬리 → 쿠시나가르 · 열반당','케사리아탑·춘다의 공양터·카쿳타강, 열반당 행사, 라마바르 스투파, 국경서류 준비'],
-  ['d10','2027-01-24','10일째 · 1/24(일)','쿠시나가르 → 룸비니 · 룸비니동산','인도 출국 / 네팔 입국, 람그람·로히니강 참배, 룸비니 동산 행사'],
-  ['d11','2027-01-25','11일째 · 1/25(월)','룸비니 · 카필라성','탄센, 카필라성·쿠단, 국경서류 준비'],
-  ['d12','2027-01-26','12일째 · 1/26(화)','룸비니 → 쉬라바스티','네팔 출국 / 인도 입국, 삐쁘라하와 사리탑, 천불화현탑터·동원정사, 천축선원 법회'],
-  ['d13','2027-01-27','13일째 · 1/27(수)','쉬라바스티 · 기원정사','수닷타장자탑터·앙굴리말라탑터, 기원정사 행사, 짐 정리'],
-  ['d14','2027-01-28','14일째 · 1/28(목)','쉬라바스티 → 상카시아 · 회향식','상카시아탑터 참배, 석가족 환영식, 정리법문·회향식, 소감문'],
-  ['d15','2027-01-29','15일째 · 1/29(금)','상카시아 → 델리 → 귀국','델리 국립박물관·라즈가트·간디다르샨, 저녁 델리 출발 (항공편별 상이)']
+ /* 일정: 체크 없음, 항목 추가 없음. [날짜, 월/일, 요일, n일째, 제목, 내용, 숙박 도시] */
+ {id:'sched',label:'일정',title:'🗓️ 순례 일정',lead:'※ 아래 일정은 자료집 기준이며, 현지 상황에 따라 변경될 수 있습니다.',noAdd:true,before:DAY_TIPS,days:[
+  ['2027-01-15','1/15','금','1일째','바라나시','A팀·1/15 합류자: 바라나시 도착, 물품 배분·환전 / B팀: 인천 → 델리 도착 후 버스 탑승','바라나시'],
+  ['2027-01-16','1/16','토','2일째','바라나시 · 입재식','강가강, 사르나트 박물관·신물간다꾸띠·영불탑, 입재식, 나누기·수계식 연습','바라나시'],
+  ['2027-01-17','1/17','일','3일째','사르나트 · 수계식','사르나트 경내 투어, 수계식, 나누기·도시락 싸기','바라나시'],
+  ['2027-01-18','1/18','월','4일째','바라나시 → 보드가야 · 전정각산','버스에서 예불, 가야산 참배, 수자타 아카데미 환영식, 전정각산·유영굴·탑터, 예불·법회','보드가야'],
+  ['2027-01-19','1/19','화','5일째','보드가야 · 대탑','도보 이동(명상센터·수자타 공양터·우루벨라 가섭터·수자타 탑터), 보드가야 대탑 행사','보드가야'],
+  ['2027-01-20','1/20','수','6일째','수자타 아카데미 · 개교기념식','샘터·명상터, 설지 추모식, 33주년 개교기념식, 인도문화체험, 대청소','보드가야'],
+  ['2027-01-21','1/21','목','7일째','보드가야 → 라즈길 · 죽림정사','제띠안 스투파·영축산 참배, 죽림정사 행사, 칠엽굴 참배','라즈길·날란다'],
+  ['2027-01-22','1/22','금','8일째','라즈길 → 바이샬리 · 원후봉밀터','진신사리탑터 참배, 원후봉밀터 행사, 왕궁터','바이샬리'],
+  ['2027-01-23','1/23','토','9일째','바이샬리 → 쿠시나가르 · 열반당','케사리아탑·춘다의 공양터·카쿳타강, 열반당 행사, 라마바르 스투파, 국경서류 준비','쿠시나가르'],
+  ['2027-01-24','1/24','일','10일째','쿠시나가르 → 룸비니 · 룸비니동산','인도 출국 / 네팔 입국, 람그람·로히니강 참배, 룸비니 동산 행사','룸비니'],
+  ['2027-01-25','1/25','월','11일째','룸비니 · 카필라성','탄센, 카필라성·쿠단, 국경서류 준비','룸비니'],
+  ['2027-01-26','1/26','화','12일째','룸비니 → 쉬라바스티','네팔 출국 / 인도 입국, 삐쁘라하와 사리탑, 천불화현탑터·동원정사, 천축선원 법회','쉬라바스티'],
+  ['2027-01-27','1/27','수','13일째','쉬라바스티 · 기원정사','수닷타장자탑터·앙굴리말라탑터, 기원정사 행사, 짐 정리','쉬라바스티'],
+  ['2027-01-28','1/28','목','14일째','쉬라바스티 → 상카시아 · 회향식','상카시아탑터 참배, 석가족 환영식, 정리법문·회향식, 소감문','상카시아'],
+  ['2027-01-29','1/29','금','15일째','상카시아 → 델리 → 귀국','델리 국립박물관·라즈가트·간디다르샨, 저녁 델리 출발 (항공편별 상이)','기내']
  ]},
- {id:'guide',label:'안내',title:'📿 마음가짐 · 생활수칙',lead:'한 번씩 읽고 "읽었어요"로 체크하세요.',sections:[
+ {id:'guide',label:'안내',title:'📿 마음가짐 · 생활수칙',lead:'한 번씩 읽고 체크해보세요.',noAdd:true,sections:[
   {t:'🙏 성지순례 마음가짐',items:[
    ['g01','출가수행자의 마음으로','먹고, 입고, 자는 문제를 넘어 괴로움 없는 자유로운 사람이 되겠다는 마음가짐으로 임해요.'],
    ['g02','새벽 4시 전후 기상해 기도해요',''],
@@ -482,8 +495,7 @@ function report(){
 function itemsOf(tab){
   var out=[];
   if(tab.sections)tab.sections.forEach(function(s){s.items.forEach(function(i){out.push(i[0])})});
-  if(tab.days)tab.days.forEach(function(d){out.push(d[0])});
-  (S.a[tab.id]||[]).forEach(function(i){out.push(i.id)});
+  if(!tab.noAdd)(S.a[tab.id]||[]).forEach(function(i){out.push(i.id)});
   return out;
 }
 function countTab(tab){var ids=itemsOf(tab),d=0;ids.forEach(function(id){if(S.c[id])d++});return {done:d,total:ids.length}}
@@ -493,7 +505,7 @@ function totals(){var d=0,t=0;TABS.forEach(function(tb){if(!tb.inTotal)return;va
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function itemHTML(id,t,d,flag,mine){
   var on=S.c[id]?' on':'';
-  var tag=flag===1?'<span class="tag star">중요</span>':flag===2?'<span class="tag opt">해당자</span>':'';
+  var tag=flag===1?'<span class="tag star">중요</span>':flag===2?'<span class="tag opt">해당자</span>':flag===3?'<span class="tag opt">추천</span>':'';
   if(mine)tag='<span class="tag mine">내 항목</span>';
   return '<div class="item'+on+'" data-id="'+id+'" role="checkbox" aria-checked="'+(on?'true':'false')+'" tabindex="0">'+
     '<span class="chk">'+IC.check+'</span><div class="body"><div class="ttl">'+esc(t)+tag+'</div>'+(d?'<div class="dtl">'+esc(d)+'</div>':'')+'</div>'+
@@ -509,27 +521,34 @@ function render(){
   if(tab.id==='role'){
     h='<div class="empty"><div class="em">'+IC.clock+'</div><h4>역할표는 추후 확정 예정이에요</h4><p>확정되면 이곳에서 바로 확인할 수 있어요.</p></div>';
   }else{
-    var c=countTab(tab),pc=c.total?Math.round(c.done/c.total*100):0;
-    h+='<div class="phead"><div class="row"><h2>'+tab.title+'</h2><span class="cnt">'+c.done+' / '+c.total+'</span></div><div class="pbar"><i style="width:'+pc+'%"></i></div><p>'+tab.lead+'</p></div>';
+    if(tab.days){
+      h+='<div class="phead"><div class="row"><h2>'+tab.title+'</h2></div><p>'+tab.lead+'</p></div>';
+    }else{
+      var c=countTab(tab),pc=c.total?Math.round(c.done/c.total*100):0;
+      h+='<div class="phead"><div class="row"><h2>'+tab.title+'</h2><span class="cnt">'+c.done+' / '+c.total+'</span></div><div class="pbar"><i style="width:'+pc+'%"></i></div><p>'+tab.lead+'</p></div>';
+    }
     if(tab.before)h+=tab.before;
     if(tab.sections)tab.sections.forEach(function(s){
       var d=0;s.items.forEach(function(i){if(S.c[i[0]])d++});
       h+=secHTML(s.t,s.items.map(function(i){return itemHTML(i[0],i[1],i[2],i[3])}).join(''),d+' / '+s.items.length,s.note);
     });
     if(tab.days){
-      var today=todayKST(),inner='',dn=0;
+      var today=todayKST(),inner='';
       tab.days.forEach(function(d){
-        var on=S.c[d[0]]?' on':'',isT=d[1]===today;if(on)dn++;
-        inner+='<div class="item day'+on+(isT?' today':'')+'" data-id="'+d[0]+'" role="checkbox" aria-checked="'+(on?'true':'false')+'" tabindex="0"><span class="chk">'+IC.check+'</span><div class="body">'+
-          '<div class="date">'+esc(d[2])+(isT?'<span class="tag today">오늘</span>':'')+'</div><div class="ttl">'+esc(d[3])+'</div><div class="dtl">'+esc(d[4])+'</div></div></div>';
+        var isT=d[0]===today;
+        inner+='<div class="drow'+(isT?' today':'')+'"><div class="dd"><b>'+esc(d[1])+'</b><span>'+esc(d[2])+'</span></div>'+
+          '<div class="dbody"><div class="dn">'+esc(d[3])+(isT?'<span class="tag today">오늘</span>':'')+'</div><div class="ttl">'+esc(d[4])+'</div><div class="dtl">'+esc(d[5])+'</div></div>'+
+          '<div class="stay"><small>숙박</small>'+esc(d[6])+'</div></div>';
       });
-      h+=secHTML('📍 하루별 일정',inner,dn+' / '+tab.days.length);
+      h+=secHTML('📍 하루별 일정',inner,'');
     }
-    var mine=S.a[tab.id]||[],md=0;mine.forEach(function(i){if(S.c[i.id])md++});
-    if(mine.length)h+=secHTML('✏️ 내가 추가한 항목',mine.map(function(i){return itemHTML(i.id,i.t,'',0,true)}).join(''),md+' / '+mine.length);
-    h+='<div class="addbox"><h3>✏️ 항목 추가</h3><p>개인적으로 필요한 항목을 추가해보세요 (이 휴대폰에만 저장)</p>'+
-       '<form class="add" data-add="'+tab.id+'"><input name="t" maxlength="80" placeholder="예: 선글라스" aria-label="추가할 항목" autocomplete="off"><button class="btn" type="submit">추가</button></form></div>';
-    h+='<button class="btn line" id="resetBtn" type="button">전체 체크 초기화</button>';
+    if(!tab.noAdd){
+      var mine=S.a[tab.id]||[],md=0;mine.forEach(function(i){if(S.c[i.id])md++});
+      if(mine.length)h+=secHTML('✏️ 내가 추가한 항목',mine.map(function(i){return itemHTML(i.id,i.t,'',0,true)}).join(''),md+' / '+mine.length);
+      h+='<div class="addbox"><h3>✏️ 항목 추가</h3><p>개인적으로 필요한 항목을 추가해보세요 (이 휴대폰에만 저장)</p>'+
+         '<form class="add" data-add="'+tab.id+'"><input name="t" maxlength="80" placeholder="예: 선글라스" aria-label="추가할 항목" autocomplete="off"><button class="btn" type="submit">추가</button></form></div>';
+    }
+    if(!tab.days)h+='<button class="btn line" id="resetBtn" type="button">전체 체크 초기화</button>';
   }
   document.getElementById('main').innerHTML=h;
   renderTop();renderTabs();
@@ -591,10 +610,12 @@ var meT;
   var el=document.getElementById(p[0]);el.value=S.me[p[1]]||'';
   el.addEventListener('input',function(){
     S.me[p[1]]=el.value.trim();persist();clearTimeout(meT);
-    meT=setTimeout(function(){report();var n=document.getElementById('meNote');n.textContent='저장했어요 ✓';n.classList.add('saved');
-      setTimeout(function(){n.textContent='진행팀이 준비 현황을 확인할 수 있도록 이름을 적어주세요';n.classList.remove('saved')},1800)},700);
+    meT=setTimeout(report,700);
   });
 });
+/* D-day 는 날짜가 바뀌면 자동으로 다시 계산 (앱을 다시 열 때 + 열어둔 동안 1분마다) */
+document.addEventListener('visibilitychange',function(){if(!document.hidden){renderTop();if(S.tab==='sched')render()}});
+setInterval(renderTop,60000);
 
 render();
 report();
