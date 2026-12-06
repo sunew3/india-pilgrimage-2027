@@ -1,0 +1,15 @@
+{
+  "name": "인도성지순례 체크리스트",
+  "short_name": "성지순례",
+  "description": "2027 제36차 인도성지순례 준비 체크리스트 (1.15 ~ 1.29)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F6FB",
+  "theme_color": "#1E64D8",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
