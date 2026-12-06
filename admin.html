@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>성지순례 체크리스트 관리자</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F4F7FA; --surface:#FFFFFF; --surface-soft:#EEF3F8;
+  --ink:#2B3644; --ink-soft:#627284; --ink-faint:#98A5B3;
+  --accent:#3F86C6; --accent-soft:#E2EDF8; --accent-ink:#2A5F91;
+  --good:#2F9E6E; --line:#E2E9F0; --line-strong:#CBD7E3; --bad:#C0453A;
+  --shadow:0 1px 2px rgba(40,70,110,.06),0 4px 14px rgba(40,70,110,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161F; --surface:#1B212E; --surface-soft:#212836;
+  --ink:#E8ECF3; --ink-soft:#9AA4B8; --ink-faint:#6C7688;
+  --accent:#72A9DC; --accent-soft:#1D2E44; --accent-ink:#A9CDEF;
+  --good:#5FC292; --line:#2A3241; --line-strong:#384057; --bad:#F08A80;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;word-break:keep-all}
+button,input{font:inherit;color:inherit}
+.app{max-width:820px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:.75rem;color:var(--accent-ink);background:var(--accent-soft);display:inline-flex;width:fit-content;padding:3px 10px;border-radius:999px;font-weight:700}
+h1{margin:8px 0 0;font-size:1.4rem;font-weight:800}
+.hidden{display:none!important}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.keybox p{margin:0 0 10px;color:var(--ink-soft);font-size:.9rem}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface-soft);padding:0 12px;font-size:16px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--accent-soft);color:var(--accent-ink);height:36px;font-size:.85rem}
+.err{color:var(--bad);font-size:.88rem;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px}
+.stat .k{font-size:.8rem;color:var(--ink-soft);font-weight:600}
+.stat .v{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .h{font-size:.7rem;color:var(--ink-faint)}
+.tbhd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tbhd h2{margin:0;font-size:1.05rem;font-weight:800}
+.tbhd .r{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-faint)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters input{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);padding:0 10px;font-size:.9rem;min-width:0;flex:1}
+.filters select{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);padding:0 8px;font-size:.88rem;color:var(--ink)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{font-size:.75rem;color:var(--ink-faint);text-align:left;font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.sorted{color:var(--accent-ink)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+td.nm{white-space:normal;font-weight:600}
+.noname{color:var(--ink-faint);font-weight:400}
+.pbar{display:flex;align-items:center;gap:6px;min-width:96px}
+@media (max-width:560px){td,th{padding-left:4px;padding-right:4px}.pbar .pct .p2{display:none}.pbar .pct{min-width:40px}.time{font-size:.72rem}}
+.pbar .track{flex:1;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar .fill{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pbar .fill.done{background:var(--good)}
+.pbar .pct{font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.time{color:var(--ink-faint);font-size:.8rem}
+.note{font-size:.75rem;color:var(--ink-faint);text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="eyebrow">🛠 관리자 페이지</span>
+    <h1>성지순례 체크리스트 사용 현황</h1>
+  </header>
+
+  <section class="card keybox" id="keybox">
+    <p>관리자 키를 입력해주세요.</p>
+    <div class="keyrow"><input id="keyInput" type="password" autocomplete="off" placeholder="관리자 키"><button class="btn" id="keyBtn" type="button">확인</button></div>
+    <div class="err hidden" id="errorMsg"></div>
+  </section>
+
+  <div id="dashboard" class="hidden" style="display:flex;flex-direction:column;gap:18px">
+    <section class="stats">
+      <div class="stat"><div class="k">오늘 방문</div><div class="v" id="tVisitsToday">-</div><div class="h">오늘 접속한 기기 수</div></div>
+      <div class="stat"><div class="k">누적 방문</div><div class="v" id="tVisitsTotal">-</div><div class="h">기기당 하루 1회 집계</div></div>
+      <div class="stat"><div class="k">접속 기기</div><div class="v" id="tDevices">-</div><div class="h">한 번이라도 연 기기</div></div>
+      <div class="stat"><div class="k">이름 입력 참가자</div><div class="v" id="tNamed">-</div><div class="h">같은 호차·조·이름은 1명</div></div>
+    </section>
+
+    <section class="card">
+      <div class="tbhd"><h2>참가자별 진행 현황</h2><div class="r"><span id="lastRefresh"></span><button class="btn ghost" id="refreshBtn" type="button">새로고침</button></div></div>
+      <div class="filters">
+        <input id="q" placeholder="이름 검색" autocomplete="off">
+        <select id="busF" aria-label="호차 필터"><option value="">전체 호차</option></select>
+        <label style="display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--ink-soft)"><input type="checkbox" id="namedOnly" style="width:auto;height:auto;flex:none"> 이름 입력만</label>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th data-k="bus">호차</th><th data-k="grp">조</th><th data-k="name">이름</th><th data-k="pct">진행률</th><th data-k="updated_at" class="sorted">마지막 사용 ▾</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+    </section>
+    <div class="note">진행률 = 사전준비 + 챙길 물품(+본인이 추가한 항목) 체크 수 · 1분마다 자동 갱신</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SB_URL="https://sribivksnarymdkiuvya.supabase.co";
+  var SB_KEY="sb_publishable_Y247k8sXWv0tALLNngvsjg_c50yYuIM";   /* 공개용 키. 관리자 키는 페이지에 없음 */
+  var STORE="pilgrim-admin-key";
+  var $=function(id){return document.getElementById(id)};
+  var rows=[],sortK='updated_at',sortDesc=true;
+
+  function getKey(){
+    var m=location.search.match(/[?&]key=([^&]+)/);
+    if(m)return decodeURIComponent(m[1]);
+    try{return localStorage.getItem(STORE)||''}catch(e){return ''}
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fmtTime(iso){
+    if(!iso)return '';var d=new Date(iso),diff=(Date.now()-d)/60000;
+    if(diff<1)return '방금 전';if(diff<60)return Math.floor(diff)+'분 전';if(diff<1440)return Math.floor(diff/60)+'시간 전';
+    return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  }
+  function numOr(s){var n=parseInt(s,10);return isNaN(n)?9999:n}
+  function draw(){
+    var q=$('q').value.trim(),bf=$('busF').value,named=$('namedOnly').checked;
+    var list=rows.filter(function(p){
+      if(named&&!p.name)return false;
+      if(bf&&String(p.bus||'')!==bf)return false;
+      if(q&&String(p.name||'').indexOf(q)<0)return false;return true;
+    }).sort(function(a,b){
+      var x,y;
+      if(sortK==='pct'){x=a.total_count?a.checked_count/a.total_count:0;y=b.total_count?b.checked_count/b.total_count:0}
+      else if(sortK==='bus'||sortK==='grp'){x=numOr(a[sortK]);y=numOr(b[sortK])}
+      else if(sortK==='name'){x=a.name||'￿';y=b.name||'￿';return sortDesc?y.localeCompare(x,'ko'):x.localeCompare(y,'ko')}
+      else{x=a.updated_at||'';y=b.updated_at||''}
+      return (x<y?-1:x>y?1:0)*(sortDesc?-1:1);
+    });
+    $('tbody').innerHTML=list.map(function(p){
+      var pct=p.total_count?Math.round(p.checked_count/p.total_count*100):0;
+      return '<tr><td>'+(p.bus?esc(p.bus)+'호차':'-')+'</td><td>'+(p.grp?esc(p.grp)+'조':'-')+'</td>'+
+        '<td class="nm">'+(p.name?esc(p.name):'<span class="noname">(이름 미입력)</span>')+'</td>'+
+        '<td><div class="pbar"><span class="track"><span class="fill'+(pct===100?' done':'')+'" style="width:'+pct+'%"></span></span><span class="pct">'+p.checked_count+'/'+p.total_count+'<span class="p2"> ('+pct+'%)</span></span></div></td>'+
+        '<td class="time">'+fmtTime(p.updated_at)+'</td></tr>';
+    }).join('')||'<tr><td colspan="5" class="noname" style="text-align:center;padding:20px">아직 데이터가 없습니다</td></tr>';
+    [].forEach.call(document.querySelectorAll('th[data-k]'),function(th){
+      var on=th.getAttribute('data-k')===sortK;th.classList.toggle('sorted',on);
+      th.textContent=th.textContent.replace(/ [▾▴]$/,'')+(on?(sortDesc?' ▾':' ▴'):'');
+    });
+  }
+  function fillBus(){
+    var cur=$('busF').value,set={};rows.forEach(function(p){if(p.bus)set[p.bus]=1});
+    var opts=Object.keys(set).sort(function(a,b){return numOr(a)-numOr(b)});
+    $('busF').innerHTML='<option value="">전체 호차</option>'+opts.map(function(b){return '<option value="'+esc(b)+'">'+esc(b)+'호차</option>'}).join('');
+    $('busF').value=cur;
+  }
+  function load(key){
+    $('errorMsg').classList.add('hidden');
+    fetch(SB_URL+'/rest/v1/rpc/pilgrim_admin_stats',{method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_key:key})
+    }).then(function(r){if(!r.ok)throw new Error('invalid');return r.json()})
+    .then(function(s){
+      try{localStorage.setItem(STORE,key)}catch(e){}
+      $('keybox').classList.add('hidden');$('dashboard').classList.remove('hidden');
+      $('tVisitsToday').textContent=s.visits_today;$('tVisitsTotal').textContent=s.visits_total;
+      $('tDevices').textContent=s.total_devices;$('tNamed').textContent=s.named_participants;
+      rows=s.participants||[];fillBus();draw();
+      $('lastRefresh').textContent='갱신: '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+    }).catch(function(){
+      $('errorMsg').textContent='키가 올바르지 않거나 서버에 연결할 수 없습니다.';
+      $('errorMsg').classList.remove('hidden');$('keybox').classList.remove('hidden');$('dashboard').classList.add('hidden');
+      try{localStorage.removeItem(STORE)}catch(e){}
+    });
+  }
+  function submitKey(){var v=$('keyInput').value.trim();if(v)load(v)}
+  $('keyBtn').addEventListener('click',submitKey);
+  $('keyInput').addEventListener('keydown',function(e){if(e.key==='Enter')submitKey()});
+  $('refreshBtn').addEventListener('click',function(){load(getKey())});
+  ['q','busF','namedOnly'].forEach(function(id){$(id).addEventListener('input',draw);$(id).addEventListener('change',draw)});
+  [].forEach.call(document.querySelectorAll('th[data-k]'),function(th){th.addEventListener('click',function(){
+    var k=th.getAttribute('data-k');if(k===sortK)sortDesc=!sortDesc;else{sortK=k;sortDesc=(k==='updated_at'||k==='pct')}draw();
+  })});
+  var initial=getKey();if(initial)load(initial);
+  setInterval(function(){if(!$('dashboard').classList.contains('hidden'))load(getKey())},60000);
+})();
+</script>
+</body>
+</html>
