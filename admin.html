@@ -75,8 +75,8 @@ td.nm{white-space:normal;font-weight:600}
   </header>
 
   <section class="card keybox" id="keybox">
-    <p>관리자 키를 입력해주세요.</p>
-    <div class="keyrow"><input id="keyInput" type="password" autocomplete="off" placeholder="관리자 키"><button class="btn" id="keyBtn" type="button">확인</button></div>
+    <p>관리자 비밀번호를 입력해주세요.</p>
+    <div class="keyrow"><input id="keyInput" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호"><button class="btn" id="keyBtn" type="button">확인</button></div>
     <div class="err hidden" id="errorMsg"></div>
   </section>
 
@@ -171,7 +171,7 @@ td.nm{white-space:normal;font-weight:600}
       rows=s.participants||[];fillBus();draw();
       $('lastRefresh').textContent='갱신: '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
     }).catch(function(){
-      $('errorMsg').textContent='키가 올바르지 않거나 서버에 연결할 수 없습니다.';
+      $('errorMsg').textContent='비밀번호가 올바르지 않거나 서버에 연결할 수 없습니다.';
       $('errorMsg').classList.remove('hidden');$('keybox').classList.remove('hidden');$('dashboard').classList.add('hidden');
       try{localStorage.removeItem(STORE)}catch(e){}
     });
